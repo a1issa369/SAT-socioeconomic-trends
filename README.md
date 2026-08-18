@@ -16,12 +16,6 @@ SAT participation rate was the single strongest predictor of state-level scores 
 
 Four public datasets merged into a unified state-year panel (~1,800 raw observations):
 
-| Dataset | Source | Years |
-|---|---|---|
-| SAT Scores by State | [NCES Digest of Education Statistics](https://nces.ed.gov/programs/digest/) | 2017–2023 |
-| Median Household Income by State | [KU School District Data](https://ksdata.ku.edu/) | 2017–2023 |
-| Poverty Rate by State | [U.S. Census Bureau](https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html) | 2017–2023 |
-| State Education Revenue | [NCES / IES](https://nces.ed.gov/programs/digest/) | 2017–2022 |
 
 ## Methods
 
