@@ -1,17 +1,52 @@
-This is your group repo for your final project for COGS108.
+# SAT Trends & Socioeconomic Influences (2017–2023)
 
-This repository is private, and is only visible to the course instructors and your group mates; it is not visible to anyone else.
+A data science project analyzing how average SAT scores changed across all 50 U.S. states from 2017 to 2023, and testing how much of that variation is explained by SAT participation rate, median household income, poverty rate, and state education revenue.
 
-Template notebooks for each component are provided. The numbers on the notebook filenames provides the order things are due.  See the syllabus for the due dates in your quarter.
+Originally completed as the final project for **COGS 108: Introduction to Data Science** at UC San Diego (Fall 2025). Mirrored here from the original private course repository with the team's project permissions.
 
-You will be graded based solely on the numbered Jupyter notebooks in this repository.  You will recieve your grade and feedback on how to improve via GitHub Issues on this repository. 
+## Research Question
 
-We have created a suggested organization for your repo, including directory structures for storing `./data`, `./results`, and for creating `./modules` that your notebooks can import. 
+How did average SAT scores change across U.S. states from 2017 to 2023, and to what extent can participation rates and state-level socioeconomic factors statistically explain these trends and interstate differences?
 
-Its worth noting that `./data` is for storing local copies of the data, but by default this repo is configured to **not** allow you to store common datafiles in GitHub.  This is because GitHub has low limits on maximum file and repo size.  So instead you would download your data direct from its original provider or from your personal cloud storage. There are scripts inside some of the notebooks to download data from any URL to `./data`.  If you wish to remove this limitation and store small data files directly in your GitHub you should edit your `.gitignore` file.
+## Key Finding
 
-But this is *your* repo. You are free to manage the repo as you see fit, edit this README, add data files anywhere you want, etc. So long as there are the four numbered Jupyter notebooks in place on the due dates with the required information, the rest is up to you. 
+SAT participation rate was the single strongest predictor of state-level scores — a strong negative correlation (**r = -0.849, R² = 0.721, p < 0.001**) meaning ~72% of the variance in state SAT scores is explained by *who takes the test*, not underlying academic ability. States with mandatory, universal testing report lower average scores than states where mostly college-bound students opt in. After controlling for this confounder, income and poverty still showed meaningful (smaller) relationships with performance; state education revenue showed only a weak relationship, likely due to data limitations (total funding rather than per-student, and missing the most recent year).
 
-At the final project date there is an option to make your final project visible to others.  If you choose this option your repo will become publicly visible. 
+## Data
 
-Also, you are encouraged to share this project after the course and to add it to your portfolio. If your repo is public you may fork it. If it is private you may follow [these instructions](https://docs.google.com/document/d/1_PP-vlsyWjNegGGsmeDB5B-ltjYW1Db14q9dx3HM9e4/edit?usp=sharing)
+Four public datasets merged into a unified state-year panel (~1,800 raw observations):
+
+| Dataset | Source | Years |
+|---|---|---|
+| SAT Scores by State | [NCES Digest of Education Statistics](https://nces.ed.gov/programs/digest/) | 2017–2023 |
+| Median Household Income by State | [KU School District Data](https://ksdata.ku.edu/) | 2017–2023 |
+| Poverty Rate by State | [U.S. Census Bureau](https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html) | 2017–2023 |
+| State Education Revenue | [NCES / IES](https://nces.ed.gov/programs/digest/) | 2017–2022 |
+
+## Methods
+
+- **Data wrangling:** cleaned and standardized state names, years, and formats across four independently-structured sources; handled missing data and outliers (`pandas`, `numpy`)
+- **Geospatial visualization:** choropleth maps of score and participation trends by state (`geopandas`)
+- **Distribution analysis:** ridge plots of score distributions over time (`joypy`)
+- **Statistical analysis:** correlation and partial correlation to isolate participation rate as a confounding variable, linear regression with R² reporting (`scipy.stats`)
+
+## Repository Structure
+
+```
+├── 01-DataCheckpoint.ipynb    # Data collection & wrangling
+├── 02-EDA.ipynb               # Exploratory analysis
+├── 03-FinalProject.ipynb      # Full analysis, results, and writeup
+├── data/                      # Local copies of raw/cleaned data
+├── modules/                   # Shared helper functions (e.g. get_data.py)
+└── results/                   # Output figures and tables
+```
+
+The full analysis, methodology, ethics assessment, and discussion live in **`03-FinalProject.ipynb`**.
+
+## Team
+
+Ahmed Issa · Favio Espejo · Yajie Zou · Yuxuan Zhang · Youzhang Li
+
+## Ethics
+
+This project uses only public, aggregate, non-identifiable state-level data. A full ethics checklist (bias, privacy, fairness, and limitations) is included in the final notebook, along with a discussion of the study's limitations (observational data, no causal inference, COVID-era test policy changes).
